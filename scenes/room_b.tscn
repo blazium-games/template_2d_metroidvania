@@ -1,15 +1,105 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
+[ext_resource type="Script" path="res://scripts/flipbook.gd" id="2_flip"]
+[ext_resource type="PackedScene" path="res://scenes/overlay.tscn" id="3_hud"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/hall_frame.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/hall_back.png" id="5_back"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/window.png" id="6_window"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/pennant.png" id="7_pennant"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/door_opening.png" id="8_door"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/king_door_out.png" id="9_king"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/shelf.png" id="10_shelf"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="11_font"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/room_reached.wav" id="12_reached"]
 
 [node name="Follow" type="Node2D"]
 script = ExtResource("1_follow")
+
 [node name="SheetLens" type="Camera2D" parent="."]
-position = Vector2(200, 150)
+position = Vector2(320, 188)
+zoom = Vector2(2, 2)
+
 [node name="Field" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 400, 0, 400, 240, 0, 240)
-color = Color(0.16, 0.18, 0.22, 1)
-[node name="RoomTint" type="ColorRect" parent="."]
-offset_right = 400
-offset_bottom = 240
-color = Color(0.12, 0.2, 0.18, 1)
+color = Color(0.137, 0.11, 0.216, 1)
+polygon = PackedVector2Array(-200, -120, 840, -120, 840, 480, -200, 480)
+
+[node name="RoomTint" type="NinePatchRect" parent="."]
+modulate = Color(0.7, 0.95, 0.8, 1)
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 624.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = ExtResource("4_frame")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Back" type="NinePatchRect" parent="RoomTint"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 576.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = ExtResource("5_back")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Window" type="Sprite2D" parent="RoomTint"]
+position = Vector2(200, 82)
+texture = ExtResource("6_window")
+
+[node name="Pennant" type="Sprite2D" parent="RoomTint"]
+position = Vector2(290, 78)
+texture = ExtResource("7_pennant")
+
+[node name="Window2" type="Sprite2D" parent="RoomTint"]
+position = Vector2(380, 82)
+texture = ExtResource("6_window")
+
+[node name="Door" type="Sprite2D" parent="."]
+position = Vector2(80, 288)
+texture = ExtResource("8_door")
+hframes = 5
+frame = 4
+offset = Vector2(0, -28)
+
+[node name="Ledge" type="Sprite2D" parent="."]
+position = Vector2(520, 176)
+texture = ExtResource("10_shelf")
+
+[node name="LedgeTag" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 126.0
+offset_right = 600.0
+offset_bottom = 158.0
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.6, 1, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
+theme_override_constants/outline_size = 4
+text = "next ledge: build it
+(climb unlocks it)"
+horizontal_alignment = 1
+
+[node name="Runner" type="Sprite2D" parent="."]
+position = Vector2(84, 288)
+texture = ExtResource("9_king")
+hframes = 8
+offset = Vector2(0, -21)
+script = ExtResource("2_flip")
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+
+[node name="RoomReached" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_reached")
+volume_db = -10.0

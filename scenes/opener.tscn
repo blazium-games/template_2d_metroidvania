@@ -1,38 +1,212 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/flipbook.gd" id="2_flip"]
+[ext_resource type="PackedScene" path="res://scenes/overlay.tscn" id="3_hud"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/hall_frame.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/hall_back.png" id="5_back"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/window.png" id="6_window"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/pennant.png" id="7_pennant"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/door_shut.png" id="8_door"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/diamond_idle.png" id="9_gem"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/king_idle.png" id="10_king"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="11_font"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/gem_taken.wav" id="12_gem_sfx"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/gate_refused.wav" id="13_refused"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/gate_bump.wav" id="14_bump"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/dash_whoosh.wav" id="15_whoosh"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_kings_and_pigs/shelf.png" id="16_shelf"]
+
+[sub_resource type="Gradient" id="GlowRamp"]
+colors = PackedColorArray(0.45, 0.75, 1, 0.55, 0.45, 0.75, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GlowDisc"]
+gradient = SubResource("GlowRamp")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="AddBlend"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="ShadeRamp"]
+colors = PackedColorArray(0, 0, 0, 0.45, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="ShadeDisc"]
+gradient = SubResource("ShadeRamp")
+width = 28
+height = 10
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Opener" type="Node2D"]
 script = ExtResource("1_opener")
+
 [node name="SheetLens" type="Camera2D" parent="."]
-position = Vector2(200, 140)
-[node name="RoomA" type="ColorRect" parent="."]
-offset_left = 0
-offset_top = 0
-offset_right = 280
-offset_bottom = 240
-color = Color(0.15, 0.16, 0.2, 1)
-[node name="RoomB" type="ColorRect" parent="."]
-offset_left = 304
-offset_top = 0
-offset_right = 584
-offset_bottom = 240
-color = Color(0.12, 0.2, 0.18, 1)
-[node name="Gate" type="ColorRect" parent="."]
-offset_left = 280
-offset_top = 80
-offset_right = 304
-offset_bottom = 160
-color = Color(0.7, 0.3, 0.2, 1)
-[node name="DashPickup" type="ColorRect" parent="."]
-offset_left = 40
-offset_top = 100
-offset_right = 72
-offset_bottom = 132
-color = Color(0.3, 0.55, 0.9, 1)
-[node name="Runner" type="ColorRect" parent="."]
-offset_left = 20
-offset_top = 160
-offset_right = 44
-offset_bottom = 200
-color = Color(0.9, 0.9, 0.95, 1)
+position = Vector2(320, 188)
+zoom = Vector2(2, 2)
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -120.0
+offset_right = 840.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 1)
+
+[node name="RoomB" type="NinePatchRect" parent="."]
+modulate = Color(0.7, 0.95, 0.8, 1)
+offset_left = 336.0
+offset_top = 64.0
+offset_right = 624.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = ExtResource("4_frame")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Back" type="NinePatchRect" parent="RoomB"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = ExtResource("5_back")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Ledge" type="Sprite2D" parent="RoomB"]
+position = Vector2(176, 100)
+texture = ExtResource("16_shelf")
+
+[node name="Tag" type="Label" parent="RoomB"]
+offset_left = 32.0
+offset_top = 36.0
+offset_right = 256.0
+offset_bottom = 56.0
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.85, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
+theme_override_constants/outline_size = 4
+text = "ROOM B"
+horizontal_alignment = 1
+
+[node name="RoomA" type="NinePatchRect" parent="."]
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 304.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = ExtResource("4_frame")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Back" type="NinePatchRect" parent="RoomA"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = ExtResource("5_back")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Window" type="Sprite2D" parent="RoomA"]
+position = Vector2(80, 82)
+texture = ExtResource("6_window")
+
+[node name="Window2" type="Sprite2D" parent="RoomA"]
+position = Vector2(200, 82)
+texture = ExtResource("6_window")
+
+[node name="Pennant" type="Sprite2D" parent="RoomA"]
+position = Vector2(140, 78)
+texture = ExtResource("7_pennant")
+
+[node name="Gate" type="Sprite2D" parent="."]
+position = Vector2(320, 288)
+texture = ExtResource("8_door")
+offset = Vector2(0, -28)
+script = ExtResource("2_flip")
+
+[node name="GateSign" type="Label" parent="."]
+offset_left = 280.0
+offset_top = 208.0
+offset_right = 360.0
+offset_bottom = 226.0
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
+theme_override_constants/outline_size = 4
+modulate = Color(1, 0.45, 0.4, 1)
+text = "LOCKED"
+horizontal_alignment = 1
+
+[node name="DashPickup" type="Sprite2D" parent="."]
+position = Vector2(96, 200)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("9_gem")
+hframes = 10
+script = ExtResource("2_flip")
+
+[node name="Glow" type="Sprite2D" parent="DashPickup"]
+show_behind_parent = true
+material = SubResource("AddBlend")
+texture = SubResource("GlowDisc")
+
+[node name="Trail" type="Node2D" parent="."]
+
+[node name="Runner" type="Sprite2D" parent="."]
+position = Vector2(80, 280)
+texture = ExtResource("10_king")
+hframes = 11
+offset = Vector2(0, -21)
+script = ExtResource("2_flip")
+
+[node name="Shade" type="Sprite2D" parent="Runner"]
+show_behind_parent = true
+position = Vector2(0, -2)
+texture = SubResource("ShadeDisc")
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+
+[node name="Sfx" type="Node" parent="."]
+
+[node name="GemTaken" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("12_gem_sfx")
+volume_db = -10.0
+
+[node name="GateRefused" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("13_refused")
+volume_db = -10.0
+
+[node name="GateBump" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("14_bump")
+volume_db = -12.0
+
+[node name="DashWhoosh" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("15_whoosh")
+volume_db = -10.0
