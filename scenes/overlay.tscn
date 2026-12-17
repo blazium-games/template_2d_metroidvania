@@ -1,0 +1,171 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/overlay.gd" id="1_overlay"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="2_font"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/castle_loop.ogg" id="3_tune"]
+
+[sub_resource type="Theme" id="PixelTheme"]
+default_font = ExtResource("2_font")
+default_font_size = 32
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
+Label/constants/outline_size = 8
+
+[sub_resource type="StyleBoxFlat" id="BarBox"]
+bg_color = Color(0.137, 0.11, 0.216, 0.92)
+border_width_bottom = 4
+border_color = Color(0.678, 0.255, 0.871, 1)
+
+[sub_resource type="StyleBoxFlat" id="SlotBox"]
+bg_color = Color(0.137, 0.11, 0.216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="VeilBox"]
+bg_color = Color(0.137, 0.11, 0.216, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Hud" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_overlay")
+
+[node name="Frame" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("PixelTheme")
+
+[node name="TopBar" type="Panel" parent="Frame"]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("BarBox")
+
+[node name="Title" type="Label" parent="Frame"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 2.0
+offset_right = 600.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.86, 0.6, 1, 1)
+text = "METROIDVANIA  -  THE KING'S HALL"
+
+[node name="Slots" type="HBoxContainer" parent="Frame"]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 10.0
+offset_right = 1256.0
+offset_bottom = 44.0
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="DashSlot" type="Label" parent="Frame/Slots"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_styles/normal = SubResource("SlotBox")
+text = "DASH"
+
+[node name="ClimbSlot" type="Label" parent="Frame/Slots"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 0.65, 1)
+theme_override_styles/normal = SubResource("SlotBox")
+text = "CLIMB"
+
+[node name="Notice" type="Label" parent="Frame"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 600.0
+offset_right = 1140.0
+offset_bottom = 650.0
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="Made" type="Label" parent="Frame"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 0
+offset_left = 1000.0
+offset_top = 684.0
+offset_right = 1268.0
+offset_bottom = 714.0
+theme_override_font_sizes/font_size = 24
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 38.0
+offset_right = 1256.0
+offset_bottom = 78.0
+theme = SubResource("PixelTheme")
+theme_override_colors/font_color = Color(0.92, 0.88, 1, 1)
+
+[node name="Veil" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("PixelTheme")
+color = Color(0, 0, 0, 0.55)
+
+[node name="Box" type="Panel" parent="Veil"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 260.0
+offset_right = 840.0
+offset_bottom = 440.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("VeilBox")
+
+[node name="Paused" type="Label" parent="Veil/Box"]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.86, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 80
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Label" parent="Veil/Box"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 400.0
+offset_bottom = 150.0
+text = "Esc or Start to resume"
+horizontal_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 1)
+
+[node name="Tune" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_tune")
